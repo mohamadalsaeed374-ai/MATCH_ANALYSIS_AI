@@ -1,0 +1,4 @@
+ffmpeg filter used: select=1
+CONTROL: none removed              expected 100 frames | ffprobe 100 (N/A 0, out-of-order pairs 0) | OpenCV 100 | avg fps 25.000
+                                   MODEL idx/fps vs true PTS : max     0.0 ms =  0.00 frames | mean    0.0 ms
+                                   OpenCV POS_MSEC vs true PTS: max     0.0 ms | mean    0.0 ms

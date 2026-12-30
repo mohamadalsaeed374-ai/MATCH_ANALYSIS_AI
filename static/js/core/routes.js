@@ -1,0 +1,42 @@
+// The application's sections. Pure data (no DOM): the sidebar in templates/index.html must list exactly these ids (a test checks it).
+// `stage` records when the section's full functionality is built; sections not yet implemented say so honestly (views/notice.js).
+export const ROUTES = [
+  { id: 'overview',   title: 'Overview',          icon: 'home',     module: 'views/overview.js', stage: 2, sub: 'Summary of the loaded analysis, straight from the backend.' },
+  { id: 'video',      title: 'Video Analysis',    icon: 'video',    module: 'views/video.js',    stage: 3, sub: 'Upload, calibrate, analyse, and watch the video with synchronised tracking overlays.',
+    will: ['Local video upload with progress and metadata', 'Manual pitch-landmark calibration with quality explanation', 'Analysis progress with pause, resume and cancel', 'Original video + Canvas overlay synchronised during playback, seeking and frame stepping'],
+    endpoints: ['POST /api/upload', 'GET /api/videos', 'GET /api/videos/<id>/file', 'GET /api/videos/<id>/frame', 'GET /api/pitch/landmarks', 'POST /api/calibration/check', 'POST /api/analyze', 'GET /api/matches/<id>/frames', 'GET/POST /api/jobs/<id>…'] },
+  { id: 'tracking',   title: 'Player Tracking',   icon: 'users',    module: 'views/tracking.js', stage: 3, sub: 'Tracked identities, team assignment and tracking confidence.',
+    will: ['Every tracked identity with team, role and identity confidence', 'Team colour model and assignment quality', 'Tracking summary and fragmentation caveats'],
+    endpoints: ['GET /api/matches/<id>/stats', 'GET /api/matches/<id> (teams)'] },
+  { id: 'ball',       title: 'Ball Tracking',     icon: 'ball',     module: 'views/ball.js',     stage: 3, sub: 'Ball detection coverage and ball positions.',
+    will: ['Detected / predicted / lost frame counts and detection rate', 'Ball status timeline', 'Ball positions on the pitch (approximate only, with the airborne caveat)'],
+    endpoints: ['GET /api/matches/<id>/stats', 'GET /api/matches/<id>/frames'] },
+  { id: 'tactical',   title: 'Tactical Pitch',    icon: 'pitch',    module: 'views/tactical.js', stage: 3, sub: 'Interactive 2D pitch with players, ball, trails and calibration quality.',
+    will: ['Players and ball on the pitch where calibration allows', 'Player selection, movement trails and timeline', 'Approximate positions drawn hollow; nothing drawn where positions are unavailable'],
+    endpoints: ['GET /api/matches/<id>/frames', 'GET /api/matches/<id>/trajectory', 'GET /api/matches/<id>/calibration'] },
+  { id: 'heatmaps',   title: 'Heatmaps',          icon: 'flame',    module: 'views/heatmaps.js',  stage: 3, sub: 'Team and player heatmaps for any time interval.',
+    will: ['Team and individual heatmaps with legend and zone shares', 'Time-interval selection and approximate-sample toggle', 'PNG export'],
+    endpoints: ['GET /api/matches/<id>/heatmap', 'GET /api/matches/<id>/heatmap.png'] },
+  { id: 'passing',    title: 'Passing Network',   icon: 'network',  module: 'views/passing.js',  stage: 3, sub: 'Estimated passes, passing networks and pass direction.',
+    will: ['Passing network on the pitch with edge weights', 'Pass table with confidence and flags', 'Direction / progression when an attack direction is chosen'],
+    endpoints: ['GET /api/matches/<id>/passes'] },
+  { id: 'possession', title: 'Possession',        icon: 'pie',      module: 'views/possession.js', stage: 3, sub: 'Estimated possession, sequences and possession over time.',
+    will: ['Possession share with its evidence level', 'Possession over time with honest gaps', 'Possession sequences'],
+    endpoints: ['GET /api/matches/<id>/possession'] },
+  { id: 'players',    title: 'Player Statistics', icon: 'chart',    module: 'views/players.js',  stage: 3, sub: 'Per-identity distance, speed and speed distribution.',
+    will: ['Cards per tracked identity (no names or photos exist)', 'Distance, average / maximum speed, speed bands, passing involvement', 'Per-player heatmap'],
+    endpoints: ['GET /api/matches/<id>/stats', 'GET /api/matches/<id>/heatmap'] },
+  { id: 'reports',    title: 'Reports',           icon: 'report',   module: 'views/reports.js',   stage: 3, sub: 'Exports and match reports.',
+    will: ['JSON and CSV exports with provenance', 'Annotated video rendering job and download', 'Printable HTML report'],
+    endpoints: ['GET /api/matches/<id>/export.json', 'GET /api/matches/<id>/export/*.csv', 'POST /api/matches/<id>/annotated'] },
+  { id: 'settings',   title: 'Settings',          icon: 'settings', module: 'views/settings.js',   stage: 3, sub: 'Processing device, tracker, stride and pitch size.',
+    will: ['Device, tracker backend, default stride, pitch size', 'Real-detector and GPU status with install steps'],
+    endpoints: ['GET/PUT /api/settings', 'GET /api/system'] },
+  { id: 'readiness',  title: 'System Readiness',  icon: 'shield',   module: 'views/readiness.js', stage: 3, sub: 'Pre-run system check: Python, libraries, YOLO model, GPU / CPU, video and storage.',
+    will: ['Every requirement of real analysis with PASS / WARNING / FAIL', 'Exactly what is blocked and how to fix it'],
+    endpoints: ['GET /api/prerun'] },
+  { id: 'about',      title: 'About',             icon: 'info',     module: 'views/about.js',    stage: 2, sub: 'Project identity, purpose, privacy and validation status.' },
+];
+export const DEFAULT_ROUTE = 'overview';
+export const routeById = (id) => ROUTES.find((r) => r.id === id) || null;
+export const parseHash = (hash) => { const m = /^#\/([a-z]+)/.exec(hash || ''); return m && routeById(m[1]) ? m[1] : DEFAULT_ROUTE; };

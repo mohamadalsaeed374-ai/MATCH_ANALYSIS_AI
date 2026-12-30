@@ -1,0 +1,6 @@
+random frames removed (seed 3)           removed 25 -> decoded  75 frames (expected 75) | OpenCV fps=18.750 | drift max   360.0 ms =  6.75 frames, mean  156.8 ms
+random frames removed (seed 11)          removed 40 -> decoded  60 frames (expected 60) | OpenCV fps=15.000 | drift max   213.3 ms =  3.20 frames, mean   83.3 ms
+random frames removed (seed 5)           removed 10 -> decoded  90 frames (expected 90) | OpenCV fps=22.500 | drift max    66.7 ms =  1.50 frames, mean   25.2 ms
+one 20-frame burst removed (30..49)      removed 20 -> decoded  80 frames (expected 80) | OpenCV fps=20.000 | drift max   500.0 ms = 10.00 frames, mean  213.8 ms
+first 10 frames removed                  removed 10 -> decoded  90 frames (expected 90) | OpenCV fps=25.000 | drift max     0.0 ms =  0.00 frames, mean    0.0 ms
+single frame removed (50)                removed  1 -> decoded  99 frames (expected 99) | OpenCV fps=24.750 | drift max    19.8 ms =  0.49 frames, mean   10.0 ms

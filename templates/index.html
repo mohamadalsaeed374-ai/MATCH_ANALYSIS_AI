@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATCH ANALYSIS AI</title>
+  <meta name="description" content="Local football match analysis: tracking, tactics, heatmaps, passing and possession.">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/logo.svg">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/views.css">
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to content</a>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#/overview" aria-label="MATCH ANALYSIS AI - overview">
+      <img class="brand-logo" src="/static/assets/logo.svg" alt="" width="56" height="56">
+      <span class="brand-word"><span class="brand-name">MATCH<br>ANALYSIS AI</span><span class="brand-tag">Football Intelligence</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a class="nav-item" href="#/overview"  data-route="overview" title="Overview" aria-label="Overview"><span class="ico" data-icon="home"></span><span class="nav-label">Overview</span></a>
+      <a class="nav-item" href="#/video"     data-route="video" title="Video Analysis" aria-label="Video Analysis"><span class="ico" data-icon="video"></span><span class="nav-label">Video Analysis</span></a>
+      <a class="nav-item" href="#/tracking"  data-route="tracking" title="Player Tracking" aria-label="Player Tracking"><span class="ico" data-icon="users"></span><span class="nav-label">Player Tracking</span></a>
+      <a class="nav-item" href="#/ball"      data-route="ball" title="Ball Tracking" aria-label="Ball Tracking"><span class="ico" data-icon="ball"></span><span class="nav-label">Ball Tracking</span></a>
+      <a class="nav-item" href="#/tactical"  data-route="tactical" title="Tactical Pitch" aria-label="Tactical Pitch"><span class="ico" data-icon="pitch"></span><span class="nav-label">Tactical Pitch</span></a>
+      <a class="nav-item" href="#/heatmaps"  data-route="heatmaps" title="Heatmaps" aria-label="Heatmaps"><span class="ico" data-icon="flame"></span><span class="nav-label">Heatmaps</span></a>
+      <a class="nav-item" href="#/passing"   data-route="passing" title="Passing Network" aria-label="Passing Network"><span class="ico" data-icon="network"></span><span class="nav-label">Passing Network</span></a>
+      <a class="nav-item" href="#/possession" data-route="possession" title="Possession" aria-label="Possession"><span class="ico" data-icon="pie"></span><span class="nav-label">Possession</span></a>
+      <a class="nav-item" href="#/players"   data-route="players" title="Player Statistics" aria-label="Player Statistics"><span class="ico" data-icon="chart"></span><span class="nav-label">Player Statistics</span></a>
+      <a class="nav-item" href="#/reports"   data-route="reports" title="Reports" aria-label="Reports"><span class="ico" data-icon="report"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="#/settings"  data-route="settings" title="Settings" aria-label="Settings"><span class="ico" data-icon="settings"></span><span class="nav-label">Settings</span></a>
+      <a class="nav-item" href="#/readiness"  data-route="readiness" title="System Readiness" aria-label="System Readiness"><span class="ico" data-icon="shield"></span><span class="nav-label">System Readiness</span></a>
+      <a class="nav-item" href="#/about"     data-route="about" title="About" aria-label="About"><span class="ico" data-icon="info"></span><span class="nav-label">About</span></a>
+    </nav>
+    <section class="identity" aria-label="Project identity">
+      <div class="identity-title">MATCH ANALYSIS AI</div>
+      <div class="identity-line">Developed &amp; Owned by Mohammed Alsaeed</div>
+      <div class="identity-line">Supervised by Eng. Hasan Hajjar</div>
+      <div class="identity-copy">Copyright © 2026 Mohammed Alsaeed. All Rights Reserved.</div>
+    </section>
+  </aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <label class="match-picker"><span class="sr-only">Loaded analysis</span><select id="match-select" aria-label="Loaded analysis"></select></label>
+        <div class="chips" id="match-chips" aria-live="polite"></div>
+      </div>
+      <div class="topbar-right" id="topbar-status"></div>
+    </header>
+    <div id="banner-slot" class="banner-slot"></div>
+    <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    <footer class="statusbar" id="statusbar">
+      <div class="status-left" id="status-left"></div>
+      <div class="status-right" id="status-right"></div>
+    </footer>
+  </div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<noscript><p style="padding:2rem;color:#fff">MATCH ANALYSIS AI needs JavaScript. It runs entirely on this computer: no data leaves it.</p></noscript>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

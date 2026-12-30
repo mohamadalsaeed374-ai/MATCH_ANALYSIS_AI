@@ -1,0 +1,7 @@
+# MATCH ANALYSIS AI - CORE requirements (the dashboard, stored analyses, heatmaps, exports, annotated video).
+# These are enough to OPEN the application and view analyses. Real video analysis also needs  requirements-ai.txt
+# Minimum versions are what the project declares; the versions it was actually tested with are listed in docs/INSTALL_AND_RUN.md
+numpy>=1.26
+scipy>=1.11
+opencv-python>=4.9
+flask>=3.0

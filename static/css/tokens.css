@@ -1,0 +1,25 @@
+/* MATCH ANALYSIS AI - design tokens. Developed & Owned by Mohammed Alsaeed. */
+:root {
+  --bg-0: #040813; --bg-1: #08101f; --bg-2: #0c1730; --bg-3: #122043;
+  --panel: rgba(14, 25, 52, .66); --panel-strong: rgba(18, 31, 64, .88); --panel-soft: rgba(255, 255, 255, .035);
+  --border: rgba(90, 142, 255, .20); --border-strong: rgba(80, 175, 255, .50); --hairline: rgba(255, 255, 255, .07);
+  --blue: #2f7bff; --blue-2: #5b9bff; --cyan: #22d3ee; --purple: #8b5cf6; --magenta: #c25bff;
+  --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+  --text: #e9f0ff; --text-2: #b7c6e6; --muted: #8398c0; --faint: #5a6f98;
+  /* Team / role colours: IDENTICAL to src/overlay_renderer.py (checked by a test) */
+  --team1: #962346; --team2: #f0f0f0; --team-unknown: #a5a5a5; --gk: #64c85a; --ref: #28dcff; --ball: #ffdc3c; --outline: #141414;
+  /* Metric kinds */
+  --k-measured: #22c55e; --k-estimated: #4c8dff; --k-low: #f59e0b; --k-unavailable: #7f8fb0;
+  --grad-accent: linear-gradient(135deg, #2f7bff 0%, #8b5cf6 100%);
+  --grad-cyan: linear-gradient(135deg, #22d3ee 0%, #2f7bff 100%);
+  --glow-blue: 0 0 0 1px rgba(80, 150, 255, .35), 0 8px 32px rgba(47, 123, 255, .25);
+  --shadow: 0 10px 40px rgba(0, 0, 0, .45);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --font: "Segoe UI Variable Text", "Segoe UI", Inter, "SF Pro Text", Roboto, system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --sidebar-w: 248px; --topbar-h: 64px; --statusbar-h: 52px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (max-width: 1180px) { :root { --sidebar-w: 72px; } }

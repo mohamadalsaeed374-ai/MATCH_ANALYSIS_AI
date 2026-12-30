@@ -1,0 +1,8 @@
+# OPTIONAL AI layer: REAL player/ball detection (YOLO) + tracking. Install AFTER the core requirements:
+#     pip install -r requirements-ai.txt
+# PyTorch is NOT listed here on purpose: the right build depends on your hardware.
+#   CPU only :  pip install torch torchvision
+#   NVIDIA   :  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124     (CUDA build; see https://pytorch.org/get-started/locally/)
+# Install PyTorch FIRST, then this file (Ultralytics would otherwise pull a default build).
+-r requirements.txt
+ultralytics>=8.3

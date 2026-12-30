@@ -1,0 +1,5 @@
+# Only needed to RUN THE TEST SUITE (not to use the application):
+#     pip install -r requirements-dev.txt      then      python -m unittest discover -s tests -t . -p "test_*.py"
+#     python -m playwright install chromium    (browser tests; they are skipped with a clear reason if unavailable)
+-r requirements.txt
+playwright>=1.40
